@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Rups ✨ From Praveen</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-soft: #f472b6;
+            --orange-soft: #fb923c;
+            --indigo-soft: #818cf8;
+        }
+
+        * {
+            -webkit-tap-highlight-color: transparent;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #0c0a09;
+            color: rgba(255, 255, 255, 0.9);
+            overflow-x: hidden;
+        }
+
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-dancing { font-family: 'Dancing Script', cursive; }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(244, 114, 182, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .sunrise-gradient {
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 20px rgba(244, 114, 182, 0.4);
+        }
+
+        /* Polaroid Effect */
+        .polaroid {
+            background: #fdfdfd;
+            padding: 0.8rem;
+            padding-bottom: 2.5rem;
+            box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            color: #1a1a1a;
+        }
+        .polaroid:hover {
+            transform: scale(1.08) rotate(0deg) !important;
+            z-index: 50;
+        }
+
+        /* Particle System */
+        #particle-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            top: -50px;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0vh) rotate(0deg) translateX(0); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(110vh) rotate(720deg) translateX(100px); opacity: 0; }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0c0a09; }
+        ::-webkit-scrollbar-thumb { background: #2d2a28; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f472b6; }
+
+        /* Navigation Active State */
+        .nav-link.active {
+            color: #f472b6;
+            transform: scale(1.1);
+        }
+
+        /* Fade-in Animations on Scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed inset-0 -z-10 bg-[#0c0a09]">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#1c1917] to-transparent opacity-50"></div>
+        <div class="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/asfalt-dark.png')]"></div>
+    </div>
+
+    <div id="particle-container"></div>
+
+    <nav class="fixed top-8 left-1/2 -translate-x-1/2 z-[100] hidden lg:block">
+        <div class="glass-card px-10 py-4 rounded-full flex gap-10 items-center border-white/5 shadow-2xl">
+            <a href="#home" class="nav-link text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-all">Home</a>
+            <a href="#story" class="nav-link text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-all">Origins</a>
+            <a href="#morning" class="nav-link text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-all">2025</a>
+            <a href="#memories" class="nav-link text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-all">Gallery</a>
+            <a href="#newyear" class="nav-link text-[10px] font-black uppercase tracking-[0.3em] text-slate-500 hover:text-white transition-all">2026</a>
+        </div>
+    </nav>
+
+    <nav class="fixed bottom-6 left-4 right-4 z-[100] lg:hidden">
+        <div class="glass-card py-4 rounded-3xl flex justify-around items-center shadow-2xl">
+            <a href="#home" class="nav-link text-slate-500 flex flex-col items-center gap-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <span class="text-[7px] font-black uppercase tracking-widest">Home</span>
+            </a>
+            <a href="#story" class="nav-link text-slate-500 flex flex-col items-center gap-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4c0-1.1.9-2 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+                <span class="text-[7px] font-black uppercase tracking-widest">Origins</span>
+            </a>
+            <a href="#memories" class="nav-link text-slate-500 flex flex-col items-center gap-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+                <span class="text-[7px] font-black uppercase tracking-widest">Gallery</span>
+            </a>
+            <a href="#newyear" class="nav-link text-slate-500 flex flex-col items-center gap-1">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/><path d="M12 3v18"/></svg>
+                <span class="text-[7px] font-black uppercase tracking-widest">2026</span>
+            </a>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex flex-col items-center justify-center p-6 text-center relative">
+        <div class="max-w-4xl z-10 reveal active">
+            <div class="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/5 text-pink-400 text-[10px] font-black tracking-[0.5em] mb-12 border border-white/10 uppercase">
+                ✨ Since March 2023
+            </div>
+            <h1 class="text-6xl md:text-[9rem] font-playfair font-black leading-[0.85] mb-12">
+                <span class="text-slate-500 text-3xl md:text-5xl block font-dancing mb-6 italic font-normal">Hey Rups,</span>
+                Nearly <span class="text-transparent bg-clip-text bg-gradient-to-br from-pink-400 via-orange-300 to-rose-500 glow-text">3 Years</span> ✨
+            </h1>
+            <p class="text-base md:text-2xl text-slate-400 font-light max-w-2xl mx-auto mb-16 leading-relaxed">
+                From CAMS office chats to a thousand miles of memories. A journey worth every second.
+            </p>
+            <a href="#story" class="inline-block px-16 py-6 bg-white text-black rounded-full font-black uppercase tracking-[0.2em] text-[11px] hover:bg-pink-500 hover:text-white transition-all shadow-2xl hover:scale-105 active:scale-95">
+                Relive Our Journey 💫
+            </a>
+        </div>
+        <div class="absolute bottom-12 animate-bounce text-slate-800">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </div>
+    </section>
+
+    <section id="story" class="min-h-screen py-32 px-6 flex flex-col items-center">
+        <div class="max-w-4xl w-full">
+            <div class="text-center mb-24 reveal">
+                <h2 class="text-4xl md:text-7xl font-playfair font-black mb-6">Where It Started</h2>
+                <p class="text-pink-500 font-dancing text-3xl">CAMS Office • March 2023</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <div class="glass-card p-12 rounded-[3.5rem] relative overflow-hidden reveal">
+                    <h3 class="text-2xl font-black mb-6 text-pink-100 uppercase tracking-widest">The Meeting</h3>
+                    <p class="text-slate-400 leading-relaxed font-light text-lg">
+                        March 2023. The office energy changed when we started talking. Just colleagues at first, but your vibe was unmatched from day one.
+                    </p>
+                </div>
+
+                <div class="glass-card p-12 rounded-[3.5rem] relative overflow-hidden md:mt-24 reveal">
+                    <h3 class="text-2xl font-black mb-6 text-orange-100 uppercase tracking-widest">The 2025 Shift</h3>
+                    <p class="text-slate-400 leading-relaxed font-light text-lg">
+                        The last 2 months have been quiet. Silent halls and empty messages. But a short pause doesn't erase nearly 3 years of deep connection.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="morning" class="min-h-screen py-32 px-6 flex items-center justify-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto text-center z-10 reveal">
+            <h2 class="text-5xl md:text-9xl font-playfair font-black mb-12 sunrise-gradient">Jan 1st Morning</h2>
+            <div class="glass-card p-16 md:p-24 rounded-[6rem] shadow-2xl relative bg-stone-900/40">
+                <p class="text-xl md:text-3xl font-serif text-slate-300 leading-snug tracking-tight mb-10">
+  <span class="block text-slate-100 not-italic font-semibold mb-2">That 2025 New Year evening...</span>
+  <span class="italic opacity-90">
+    "The time we spent on that beach bike ride was so special. While the rest of the world was quiet, it was just us, laughing and being happy. <span class="text-slate-500">But now, we don’t talk anymore, and it really hurts to think about it.</span>"
+  </span>
+</p>
+                <div class="h-px w-24 bg-orange-400/30 mx-auto"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="memories" class="min-h-screen py-32 px-6 bg-stone-900/20">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-24 reveal">
+                <h2 class="text-4xl md:text-7xl font-playfair font-black mb-6">Memory Lane</h2>
+                <p class="text-slate-500 font-light text-2xl">Frozen vibes from 2025</p>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-16">
+                <div class="reveal" style="transition-delay: 0.1s">
+    <div class="polaroid" style="transform: rotate(-3deg);">
+        <div class="aspect-square mb-6 overflow-hidden">
+            <img 
+                src="img1.jpeg" 
+                alt="2025 First Trip" 
+                class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
+            />
+        </div>
+        
+        <h4 class="font-black text-xl mb-1">2025 Memores</h4>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">with memories</p>
+    </div>
+</div>
+                <div class="reveal" style="transition-delay: 0.2s">
+    <div class="polaroid" style="transform: rotate(2deg);">
+        <div class="aspect-square mb-6 overflow-hidden bg-slate-100">
+            <img 
+                src="img2.jpeg" 
+                alt="Best Laughter" 
+                class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity duration-500"
+            />
+        </div>
+        
+        <h4 class="font-black text-xl mb-1 text-slate-800">Best Laughter</h4>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">Unfiltered Joy</p>
+    </div>
+</div>
+                <div class="reveal" style="transition-delay: 0.3s">
+    <div class="polaroid" style="transform: rotate(-1deg);">
+        <div class="aspect-square mb-6 overflow-hidden bg-slate-900">
+            <video 
+                src="vid.mp4" 
+                autoplay 
+                loop 
+                muted 
+                playsinline
+                class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-500">
+            </video>
+        </div>
+        
+        <h4 class="font-black text-xl mb-1">Ride</h4>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">Talks till dawn</p>
+    </div>
+</div>
+
+<div class="polaroid" style="transform: rotate(-3deg);">
+        <div class="aspect-square mb-6 overflow-hidden">
+            <img 
+                src="img3.jpeg" 
+                alt="2025 First Trip" 
+                class="w-full h-full object-cover opacity-90 hover:opacity-100 transition-opacity"
+            />
+        </div>
+        
+        <h4 class="font-black text-xl mb-1">2025 Memores</h4>
+        <p class="text-slate-400 text-xs font-bold uppercase tracking-widest">Natural & Heartfelt</p>
+    </div>
+</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="newyear" class="min-h-screen py-32 px-6 flex flex-col items-center justify-center">
+        <div class="max-w-4xl w-full text-center z-10 reveal">
+            <h2 class="text-7xl md:text-[11rem] font-playfair font-black mb-16 leading-none glow-text">
+                Happy <span class="text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-orange-300 to-indigo-500">2026</span> 🎉
+            </h2>
+
+            <div class="glass-card p-12 md:p-24 rounded-[6rem] shadow-2xl mb-16 border-white/5 bg-stone-900/60 text-left">
+                <p class="text-4xl md:text-6xl font-dancing text-pink-400 mb-10">Hey Rups,</p>
+                <p class="text-xl md:text-3xl font-light text-slate-300 leading-relaxed mb-12">
+    We might be silent right now, but the three years of trust we built don’t disappear in a few months. 
+    As we step into 2026, I wish you only the best energies and the purest happiness. 
+    <span class="text-white font-normal">To be honest, I miss you more than you know and I find myself thinking of you every single day. 
+    I truly hope this is the year we finally meet again.</span>
+</p>
+<p class="text-slate-500 text-sm font-bold uppercase tracking-[0.3em]">
+    I'm always a message away. ✨
+</p>
+            </div>
+
+            <button onclick="boom()" class="px-20 py-8 bg-white text-black rounded-full font-black text-sm tracking-[0.5em] uppercase hover:scale-110 transition-all shadow-[0_20px_60px_rgba(244,114,182,0.3)] active:scale-95">
+                Happy New Year, Rups 💖
+            </button>
+        </div>
+    </section>
+
+    <footer class="py-24 text-center border-t border-white/5 bg-stone-900/40">
+        <p class="text-slate-600 font-black uppercase tracking-[0.5em] text-[10px] mb-4">March 2023 — Forever</p>
+        <p class="text-slate-500 text-xs">Created with ❤️ & Code by Praveen</p>
+    </footer>
+
+    <script>
+        // 1. Particle System
+        const container = document.getElementById('particle-container');
+        const particleCount = 60;
+        const types = ['flower', 'star', 'petal', 'sparkle'];
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            const type = types[Math.floor(Math.random() * types.length)];
+            const size = Math.random() * 20 + 10;
+            const left = Math.random() * 120 - 10;
+            const duration = Math.random() * 10 + 10;
+            const delay = Math.random() * 10;
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${left}%`;
+            particle.style.animationDuration = `${duration}s`;
+            particle.style.animationDelay = `-${delay}s`;
+            
+            let color = '#f472b6';
+            if(type === 'star') color = '#fbbf24';
+            if(type === 'sparkle') color = '#fcd34d';
+            
+            if(type === 'flower') {
+                particle.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}"><path d="M12,2L13,9L20,10L14,15L16,22L10,18L4,22L6,15L0,10L7,9L8,2H12Z"/></svg>`;
+            } else if (type === 'star') {
+                particle.innerHTML = `<svg viewBox="0 0 24 24" fill="${color}"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>`;
+            } else {
+                particle.innerHTML = `<div style="width:100%; height:100%; background:${color}; border-radius: 0 100% 0 100%; opacity:0.6;"></div>`;
+            }
+            container.appendChild(particle);
+        }
+
+        for (let i = 0; i < particleCount; i++) { createParticle(); }
+
+        // 2. Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 150) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+
+        // 3. Navigation Active State
+        window.addEventListener("scroll", () => {
+            let current = "";
+            const sections = document.querySelectorAll("section");
+            sections.forEach((section) => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= sectionTop - 300) {
+                    current = section.getAttribute("id");
+                }
+            });
+
+            document.querySelectorAll(".nav-link").forEach((a) => {
+                a.classList.remove("active");
+                if (a.getAttribute("href").includes(current)) {
+                    a.classList.add("active");
+                }
+            });
+        });
+
+        // 4. Confetti Trigger
+        function boom() {
+            confetti({
+                particleCount: 150,
+                spread: 70,
+                origin: { y: 0.6 },
+                colors: ['#f472b6', '#fb923c', '#818cf8', '#ffffff']
+            });
+            
+            setTimeout(() => {
+                confetti({
+                    particleCount: 100,
+                    angle: 60,
+                    spread: 55,
+                    origin: { x: 0 },
+                    colors: ['#f472b6', '#fb923c']
+                });
+                confetti({
+                    particleCount: 100,
+                    angle: 120,
+                    spread: 55,
+                    origin: { x: 1 },
+                    colors: ['#818cf8', '#ffffff']
+                });
+            }, 300);
+        }
+    </script>
+</body>
+</html>
